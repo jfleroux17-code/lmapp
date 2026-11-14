@@ -20,7 +20,7 @@ def _texte(f):
     if ech and f.solde > 0:
         # Facture de la saison : l'échéancier (décision de JF, 12 novembre 2026)
         corps += "\nVersements :" + "".join(
-            f"\n- {v.rang}{'er' if v.rang == 1 else 'e'} versement : {argent(m)} le {formats.date_format(v.date_prevue, 'j F Y')}"
+            f"\n- {v.rang}{'er' if v.rang == 1 else 'e'} versement ({v.pourcentage} %) : {argent(m)} le {formats.date_format(v.date_prevue, 'j F Y')}"
             + (" (payé)" if paye else "") for v, m, paye in ech)
     elif f.date_echeance and f.solde > 0:
         corps += f"\nÀ payer au plus tard le {formats.date_format(f.date_echeance, 'j F Y')}."
@@ -46,7 +46,7 @@ def _texto(f):
     prochain = next(((v, m) for v, m, paye in f.echeancier() if not paye), None)
     if prochain and f.solde > 0:  # facture de la saison : le prochain versement à payer
         v, m = prochain
-        echeance = f", {v.rang}{'er' if v.rang == 1 else 'e'} versement {argent(m)} d'ici le {formats.date_format(v.date_prevue, 'j F')}"
+        echeance = f", {v.rang}{'er' if v.rang == 1 else 'e'} versement ({v.pourcentage} %) {argent(m)} d'ici le {formats.date_format(v.date_prevue, 'j F')}"
     else:
         echeance = f", à payer d'ici le {formats.date_format(f.date_echeance, 'j F')}" if f.date_echeance and f.solde > 0 else ""
     lien, signature = f.lien_public(), ent.signature_messages or ent.nom

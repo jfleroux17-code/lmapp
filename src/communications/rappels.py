@@ -30,7 +30,7 @@ def a_rappeler(entreprise, jour=None):
 
 
 def _rang(v):
-    return f"{v.rang}{'er' if v.rang == 1 else 'e'} versement"
+    return f"{v.rang}{'er' if v.rang == 1 else 'e'} versement ({v.pourcentage} %)"
 
 
 def texte_courriel(v, montant):

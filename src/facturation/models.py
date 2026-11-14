@@ -222,6 +222,13 @@ class Versement(models.Model):
     def __str__(self):
         return f"Versement {self.rang} de {self.contrat.versements.count()}, {self.date_prevue:%Y-%m-%d}"
 
+    @property
+    def pourcentage(self):
+        """Part de ce versement dans le prix du contrat, arrondie (ex. 50, ou 33 avec 3 versements), pour l'affichage
+        (demande de Louis : « 1er versement (50 %) »)."""
+        total = sum(v.montant for v in self.contrat.versements.all())
+        return round(self.montant * 100 / total) if total else 0
+
     def facturer(self):
         """La facture de la saison du contrat (une seule pour tous les versements)."""
         return self.facture or self.contrat.facturer_saison()

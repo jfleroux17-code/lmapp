@@ -21,7 +21,7 @@
           <div class="min-w-0 flex-1">
             <a href="{% url 'terrain:facture' l.f.pk %}" class="block truncate font-semibold underline-offset-4 active:underline">{{ l.f.client.nom_affiche }}</a>
             <div class="text-sm text-accent">Saison {{ l.f.contrat.saison }} · {{ l.f.total|argent }} taxes comprises{% if l.echeancier|length > 1 %}, en {{ l.echeancier|length }} versements{% endif %}</div>
-            {% for v, m, paye in l.echeancier %}<div class="text-sm text-gray-400">{{ v.rang }}{% if v.rang == 1 %}er{% else %}e{% endif %} : {{ m|argent }} le {{ v.date_prevue|date_qc:"j F" }}</div>{% endfor %}
+            {% for v, m, paye in l.echeancier %}<div class="text-sm text-gray-400">{{ v.rang }}{% if v.rang == 1 %}er{% else %}e{% endif %} ({{ v.pourcentage }} %) : {{ m|argent }} le {{ v.date_prevue|date_qc:"j F" }}</div>{% endfor %}
             {% for c in l.cheques %}<div class="text-sm font-semibold text-ok">Chèque en main{% if c.numero %} n° {{ c.numero }}{% endif %} ({{ c.montant|argent }}, daté du {{ c.date_cheque|date_qc:"j F" }})</div>{% endfor %}
             <div class="text-sm text-gray-400">{% if l.canaux %}Par {{ l.canaux }}{% else %}<span class="text-danger">Pas de courriel ni de cellulaire : à remettre en main propre</span>{% endif %}</div>
           </div>

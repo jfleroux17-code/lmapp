@@ -137,7 +137,7 @@ class EcheancierTests(TestCase):
         f = Facture.objects.get(client=self.c)
         m = f.messages.get()
         self.assertEqual((m.canal, m.destinataire), ("courriel", "tremblay@example.com"))
-        self.assertIn("2e versement", m.contenu)
+        self.assertIn("2e versement (50 %)", m.contenu)  # pourcentage affiché (demande de Louis)
         self.assertContains(self.client.get("/factures/versements/", HTTP_HOST=HOTE), "Aucune facture de saison ni rappel")
         # Le 10 janvier : le rappel du 2e versement
         with mock.patch("django.utils.timezone.localdate", return_value=date(2027, 1, 10)):
