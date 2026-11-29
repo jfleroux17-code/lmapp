@@ -55,6 +55,18 @@ class TerrainTests(TestCase):
         r = self.client.post("/connexion/", {"username": "louis", "password": "faux"})
         self.assertContains(r, "incorrect")
 
+    def test_connexion_nomme_l_appareil(self):
+        cas = {
+            "Mozilla/5.0 (iPhone; CPU iPhone OS 26_1 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 Safari/604.1": "ce téléphone",
+            "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 Chrome/142.0 Mobile Safari/537.36": "ce téléphone",
+            "Mozilla/5.0 (Linux; Android 15; SM-X910) AppleWebKit/537.36 Chrome/142.0 Safari/537.36": "cette tablette",
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/142.0 Safari/537.36": "cet ordinateur",
+            "": "cet ordinateur",
+        }
+        for ua, texte in cas.items():
+            with self.subTest(ua=ua):
+                self.assertContains(self.client.get("/connexion/", HTTP_USER_AGENT=ua), f"90 jours sur {texte}.")
+
     def test_domaine_inconnu(self):
         self._connecte()
         self.assertEqual(self.client.get("/", HTTP_HOST="inconnu.exemple.test").status_code, 404)

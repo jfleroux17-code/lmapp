@@ -20,9 +20,26 @@ from tournee.models import Passage
 MAX_RESULTATS = 50
 
 
+def genre_appareil(request):
+    """« téléphone », « tablette » ou « ordinateur », d'après le User-Agent (texte de la page de connexion).
+
+    Un iPad récent se présente comme un Mac : il est vu comme un ordinateur.
+    """
+    ua = request.META.get("HTTP_USER_AGENT", "")
+    if "iPad" in ua or ("Android" in ua and "Mobile" not in ua):
+        return "tablette"
+    if "Mobi" in ua or "iPhone" in ua or "Android" in ua:
+        return "téléphone"
+    return "ordinateur"
+
+
 class Connexion(auth_views.LoginView):
     template_name = "terrain/connexion.html"
     redirect_authenticated_user = True
+
+    def get_context_data(self, **kwargs):
+        ce_appareil = {"téléphone": "ce téléphone", "tablette": "cette tablette", "ordinateur": "cet ordinateur"}
+        return super().get_context_data(**kwargs, ce_appareil=ce_appareil[genre_appareil(self.request)])
 
     def form_invalid(self, form):
         # core.connexions marque la requête quand le refus vient d'un blocage
